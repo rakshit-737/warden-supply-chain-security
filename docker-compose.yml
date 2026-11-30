@@ -63,7 +63,7 @@ x-api-environment: &api-environment
 services:
   db:
     <<: *hardening
-    image: postgres:16.15-alpine3.24@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+    image: postgres:16.16-alpine3.24@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     # The postgres entrypoint starts as root to prepare its directories, then re-executes itself as
     # the `postgres` user. Capabilities added back for exactly that step:
     #   CHOWN, DAC_OVERRIDE, FOWNER - own and chmod PGDATA and /var/run/postgresql
@@ -254,7 +254,7 @@ services:
   prometheus:
     <<: *hardening
     profiles: ["observability"]
-    image: prom/prometheus:v3.14.0@sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
     # Runs as the image's `nobody` user. The admin and lifecycle HTTP APIs stay disabled (defaults).
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -291,7 +291,7 @@ services:
     # grafana/grafana is the OSS edition. grafana/grafana-oss is deliberately not used: Grafana's Docker
     # installation docs say that repository is no longer updated from release 12.4.0 on, and its newest
     # tag on 2026-09-15 was 13.0.2 (pushed 2026-06-02).
-    image: grafana/grafana:13.2.2@sha256:ac461fb352abc50da10a51c7d02462e9c05488f11f53f14b3ad79a8145f638a0
+    image: grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf
     depends_on:
       prometheus:
         condition: service_healthy
